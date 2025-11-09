@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+		<TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+		<UseWinUI>true</UseWinUI>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<Platforms>x64;x86;ARM64</Platforms>
+		<RuntimeIdentifiers>win-x64;win-x86;win-arm64</RuntimeIdentifiers>
+		<WindowsAppSdkVersion>1.5.240604000</WindowsAppSdkVersion>
+		<ApplicationClassName>RandomCaller.App</ApplicationClassName>
+		<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+		<EnableMsixTooling>true</EnableMsixTooling>
+		<PublishProfile>Properties\PublishProfiles\win-$(Platform).pubxml</PublishProfile>
+		<GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+		<AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
+		<PackageCertificateThumbprint>7B101EF9C0C4BC80A1E0192272382A31F784CC82</PackageCertificateThumbprint>
+		<AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
+		<AppxAutoIncrementPackageRevision>True</AppxAutoIncrementPackageRevision>
+		<AppxSymbolPackageEnabled>False</AppxSymbolPackageEnabled>
+		<GenerateTestArtifacts>True</GenerateTestArtifacts>
+		<AppxBundle>Never</AppxBundle>
+		<HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+		<!-- 可选：若需手动控制 Page 项，可添加此属性（建议保持默认自动包含） -->
+		<!-- <EnableDefaultPageItems>true</EnableDefaultPageItems> -->
+	</PropertyGroup>
+	<ItemGroup>
+	  <None Remove="SplashScreen.png" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Content Include="SplashScreen.png">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- 核心依赖包 -->
+		<PackageReference Include="Microsoft.WindowsAppSDK" Version="1.5.240604000" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.22621.756" />
+	</ItemGroup>
+
+	<!-- 仅保留 App.xaml 的 ApplicationDefinition（唯一手动配置项） -->
+
+		<!-- 删除以下两行重复的 Page 节点！SDK 会自动包含 -->
+		<!-- <Page Include="MainWindow.xaml" /> -->
+		<!-- <Page Include="Views\MainPage.xaml" /> -->
+</Project>

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "RandomCaller (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "RandomCaller (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
